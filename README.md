@@ -40,8 +40,15 @@ Copy-Item .env.example .env
 Or:
 
 ```powershell
-docker compose build builder
+docker build --isolation=hyperv --tag llamacpp-windows-cuda-builder:cuda12.4 --file Dockerfile .
 docker compose run --rm builder
+```
+
+The default base image is `.NET Framework 4.8` on `windowsservercore-ltsc2019`, so the build works on Windows 10 hosts. On a Windows 11 or Server 2022 host you can opt into the newer LTSC 2022 base image:
+
+```powershell
+$env:WINDOWS_BASE_TAG='windowsservercore-ltsc2022'
+\build.ps1
 ```
 
 Output:

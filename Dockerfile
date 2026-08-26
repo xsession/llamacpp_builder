@@ -2,22 +2,15 @@
 
 # Microsoft recommends a .NET Framework Windows Server Core base for
 # Visual Studio Build Tools containers.
-FROM mcr.microsoft.com/dotnet/framework/runtime:4.8.1-windowsservercore-ltsc2022
+ARG WINDOWS_BASE_TAG=windowsservercore-ltsc2019
+FROM mcr.microsoft.com/dotnet/framework/runtime:4.8-${WINDOWS_BASE_TAG}
 
 SHELL ["cmd", "/S", "/C"]
 
+COPY install-vs-buildtools.cmd C:\scripts\install-vs-buildtools.cmd
+
 # Install Visual Studio 2022 Build Tools with the native C++ workload.
-RUN curl -SL --output C:\TEMP\vs_buildtools.exe https://aka.ms/vs/17/release/vs_buildtools.exe `
-    && (start /w C:\TEMP\vs_buildtools.exe --quiet --wait --norestart --nocache `
-        --installPath "%ProgramFiles(x86)%\Microsoft Visual Studio\2022\BuildTools" `
-        --add Microsoft.VisualStudio.Workload.VCTools `
-        --includeRecommended `
-        --remove Microsoft.VisualStudio.Component.Windows10SDK.10240 `
-        --remove Microsoft.VisualStudio.Component.Windows10SDK.10586 `
-        --remove Microsoft.VisualStudio.Component.Windows10SDK.14393 `
-        --remove Microsoft.VisualStudio.Component.Windows81SDK `
-        || IF "%ERRORLEVEL%"=="3010" EXIT 0) `
-    && del /q C:\TEMP\vs_buildtools.exe
+RUN C:\scripts\install-vs-buildtools.cmd
 
 SHELL ["powershell.exe", "-NoLogo", "-ExecutionPolicy", "Bypass", "-Command", "$ErrorActionPreference='Stop'; $ProgressPreference='SilentlyContinue';"]
 

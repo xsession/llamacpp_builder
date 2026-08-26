@@ -1,7 +1,7 @@
 @echo off
 setlocal
 
-set "VSDEVCMD=%ProgramFiles(x86)%\Microsoft Visual Studio\2022\BuildTools\VC\Auxiliary\Build\vcvars64.bat"
+set "VSDEVCMD=%ProgramFiles(x86)%\Microsoft Visual Studio\2019\BuildTools\VC\Auxiliary\Build\vcvars64.bat"
 if not exist "%VSDEVCMD%" (
   echo ERROR: Visual Studio x64 environment script not found: %VSDEVCMD%
   exit /b 2

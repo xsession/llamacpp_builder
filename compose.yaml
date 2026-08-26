@@ -5,7 +5,10 @@ services:
     build:
       context: .
       dockerfile: Dockerfile
+      args:
+        WINDOWS_BASE_TAG: "${WINDOWS_BASE_TAG:-windowsservercore-ltsc2019}"
     image: llamacpp-windows-cuda-builder:cuda12.4
+    isolation: hyperv
     environment:
       LLAMA_REF: "${LLAMA_REF:-master}"
       CUDA_ARCHS: "${CUDA_ARCHS:-61-real}"
