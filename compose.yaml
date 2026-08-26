@@ -1,0 +1,33 @@
+name: llamacpp-windows-cuda-builder
+
+services:
+  builder:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: llamacpp-windows-cuda-builder:cuda12.4
+    environment:
+      LLAMA_REF: "${LLAMA_REF:-master}"
+      CUDA_ARCHS: "${CUDA_ARCHS:-61-real}"
+      BUILD_JOBS: "${BUILD_JOBS:-}"
+      BUILD_TARGETS: "${BUILD_TARGETS:-llama-cli;llama-server;llama-bench;llama-quantize}"
+      CLEAN_BUILD: "${CLEAN_BUILD:-0}"
+      CLEAN_OUTPUT: "${CLEAN_OUTPUT:-1}"
+      FORCE_MMQ: "${FORCE_MMQ:-0}"
+      CUDA_FLASH_ATTN: "${CUDA_FLASH_ATTN:-1}"
+      CUDA_GRAPHS: "${CUDA_GRAPHS:-1}"
+    volumes:
+      - type: bind
+        source: ./output
+        target: C:\output
+      - type: volume
+        source: llama_source
+        target: C:\src\llama.cpp
+      - type: volume
+        source: llama_build
+        target: C:\build
+    restart: "no"
+
+volumes:
+  llama_source:
+  llama_build:
